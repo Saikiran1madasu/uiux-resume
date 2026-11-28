@@ -41,6 +41,11 @@
       min-height: 297mm;
       box-sizing: border-box;
     }
+    /* Shared links (?resume=designed / ats / cover-letter) show only that document */
+    body.share-mode .no-print { display: none !important; }
+    .share-only { display: none; }
+    body.share-mode .share-only { display: inline-flex; }
+    @media print { .share-only { display: none !important; } }
     @page {
       size: A4 portrait;
       margin: 0mm;
@@ -95,6 +100,10 @@
   </style>
 </head>
 <body class="bg-paper font-sans antialiased text-ink">
+  <a id="sharePdf" class="share-only fixed bottom-5 right-5 z-50 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-accent-deep transition" href="Madasu_Sai_Kiran_Designed_Resume.pdf" target="_blank" rel="noopener">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+    Download PDF
+  </a>
 
   <!-- Top Navigation Bar -->
   <div class="no-print border-b border-rule bg-cream/90 sticky top-0 z-50 backdrop-blur-sm shadow-sm">
@@ -1029,16 +1038,30 @@ English (Fluent), Telugu (Native), Hindi (Conversational)`;
     }
 
     // Links like .../uiux-resume/#ats open that version directly
+    const VIEW_PDFS = {
+      designed: 'Madasu_Sai_Kiran_Designed_Resume.pdf',
+      ats: 'Madasu_Sai_Kiran_ATS_Resume.pdf',
+      'cover-letter': 'Madasu_Sai_Kiran_Cover_Letter.pdf',
+    };
     function openViewFromLink() {
-      const views = { designed: 'designed', ats: 'ats', 'cover-letter': 'cover-letter' };
-      const v = views[(location.hash || '').replace('#', '')];
-      if (v && v !== currentActiveView) switchView(v);
+      // ?resume=designed|ats|cover-letter opens a clean view of just that document (for recruiters)
+      const shared = new URLSearchParams(location.search).get('resume');
+      if (VIEW_PDFS[shared]) {
+        document.body.classList.add('share-mode');
+        document.getElementById('sharePdf').href = VIEW_PDFS[shared];
+        if (shared !== currentActiveView) switchView(shared);
+        return;
+      }
+      // #designed / #ats / #cover-letter just switch tabs in the full application pack
+      const v = (location.hash || '').replace('#', '');
+      if (VIEW_PDFS[v] && v !== currentActiveView) switchView(v);
     }
     openViewFromLink();
     window.addEventListener('hashchange', openViewFromLink);
 
     async function copyResumeLink() {
-      const link = location.origin + location.pathname + '#' + currentActiveView;
+      // Recruiters get the clean view: only this document, no app buttons or tabs
+      const link = location.origin + location.pathname + '?resume=' + currentActiveView;
       const label = document.getElementById('linkText');
       try {
         await navigator.clipboard.writeText(link);
