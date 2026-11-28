@@ -1072,15 +1072,8 @@ English (Fluent), Telugu (Native), Hindi (Conversational)`;
       setTimeout(() => { label.innerText = 'Copy link'; }, 2000);
     }
   </script>
-  <!-- Hidden visitor counter (counts only, no personal data or cookies). Counts once per
-       browser visit on saikiran1madasu.github.io only; the daily "Resume views" workflow
-       reads the total and sends the GitHub notification. -->
-  <script>
-    (function () {
-      if (location.hostname !== "saikiran1madasu.github.io") return;
-      try { if (sessionStorage.getItem("rv")) return; sessionStorage.setItem("rv", "1"); } catch (e) {}
-      fetch("https://abacus.jasoncameron.dev/hit/saikiran1madasu-github-io/resume", { mode: "no-cors", keepalive: true }).catch(function () {});
-    })();
-  </script>
+  <!-- Hidden visitor counter, same as the GitHub profile (counts only, no personal data).
+       The daily "Resume views" workflow reads the total and sends the GitHub notification. -->
+  <img src="https://komarev.com/ghpvc/?username=Saikiran1madasu-resume" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" />
 </body>
 </html>
