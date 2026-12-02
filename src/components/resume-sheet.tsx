@@ -170,6 +170,7 @@ export function ResumeSheet() {
                   <ul className="mt-1.5 list-disc pl-3.5 space-y-0.5 text-[11.5px] leading-snug text-ink-soft">
                     <li>HTML5 & CSS3</li>
                     <li>Tailwind CSS</li>
+                    <li>React</li>
                     <li>Wix Studio</li>
                     <li>Responsive Layouts</li>
                   </ul>

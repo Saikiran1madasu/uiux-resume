@@ -115,6 +115,7 @@ export const resume = {
     "Wix Studio",
     "HTML5 & CSS3",
     "Tailwind CSS",
+    "React",
   ],
   skills: {
     Research: ["User Interviews", "Usability Testing", "Competitor Benchmarking", "Qualitative & Quantitative Analysis"],

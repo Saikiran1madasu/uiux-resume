@@ -113,7 +113,7 @@ export function AtsResume() {
               </li>
               <li>
                 <span className="font-bold">Frontend Code & Web Builders: </span>
-                HTML5 & CSS3, Tailwind CSS, Wix Studio
+                HTML5 & CSS3, Tailwind CSS, React, Wix Studio
               </li>
             </ul>
           </section>
