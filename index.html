@@ -8,26 +8,30 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Outfit:wght@300..700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ink: '#1a2332',
-            'ink-soft': '#2c3a4d',
-            accent: '#c45c26',
-            'accent-deep': '#9a4318',
-            rule: '#d4c9b8',
-            cream: '#fbf8f3',
-            paper: '#f4efe6',
-            'paper-deep': '#e8dfd0',
-            muted: '#5c6570',
+            // Portfolio design system: black with lime + blue neon. Values come from CSS
+            // variables so the ATS resume can switch back to plain black-on-white.
+            ink: 'rgb(var(--c-ink) / <alpha-value>)',
+            'ink-soft': 'rgb(var(--c-ink-soft) / <alpha-value>)',
+            accent: 'rgb(var(--c-accent) / <alpha-value>)',
+            'accent-deep': 'rgb(var(--c-accent-deep) / <alpha-value>)',
+            blue: 'rgb(var(--c-blue) / <alpha-value>)',
+            rule: 'rgb(var(--c-rule) / <alpha-value>)',
+            cream: 'rgb(var(--c-cream) / <alpha-value>)',
+            paper: 'rgb(var(--c-paper) / <alpha-value>)',
+            'paper-deep': 'rgb(var(--c-paper-deep) / <alpha-value>)',
+            muted: 'rgb(var(--c-muted) / <alpha-value>)',
+            onaccent: '#050506',
           },
           fontFamily: {
-            display: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Source Sans 3', 'system-ui', 'sans-serif'],
+            display: ['Archivo', 'Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
             ats: ['Arial', 'Helvetica', 'sans-serif'],
           }
         }
@@ -35,6 +39,31 @@
     }
   </script>
   <style>
+    :root {
+      --c-ink: 244 244 245;        /* text */
+      --c-ink-soft: 200 203 210;
+      --c-muted: 142 147 156;
+      --c-accent: 200 255 61;      /* lime #c8ff3d */
+      --c-accent-deep: 168 222 34;
+      --c-blue: 124 196 255;       /* blue #7cc4ff */
+      --c-rule: 44 47 54;
+      --c-cream: 10 10 12;         /* page */
+      --c-paper: 24 25 30;         /* cards */
+      --c-paper-deep: 60 63 70;
+    }
+    body { background: #050506; }
+    .font-display { font-stretch: 106%; letter-spacing: -0.01em; }
+    h1.font-display { font-stretch: 118%; }
+    /* Outfit sets a little wider than the old font: keep each page inside A4 */
+    #viewDesigned .leading-relaxed { line-height: 1.45; }
+    #viewDesigned ul.leading-snug { line-height: 1.3; }
+    #viewDesigned ul.space-y-1 > li + li { margin-top: 0.12rem; }
+    /* ATS resume stays plain black on white for job portals */
+    #viewAts {
+      --c-ink: 26 35 50; --c-ink-soft: 44 58 77; --c-muted: 92 101 112;
+      --c-accent: 26 35 50; --c-accent-deep: 26 35 50; --c-blue: 26 35 50;
+      --c-rule: 212 201 184; --c-cream: 255 255 255; --c-paper: 244 239 230; --c-paper-deep: 232 223 208;
+    }
     .resume-page {
       width: 100%;
       max-width: 210mm;
@@ -100,7 +129,7 @@
   </style>
 </head>
 <body class="bg-paper font-sans antialiased text-ink">
-  <a id="sharePdf" class="share-only fixed bottom-5 right-5 z-50 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-accent-deep transition" href="Madasu_Sai_Kiran_Designed_Resume.pdf" target="_blank" rel="noopener">
+  <a id="sharePdf" class="share-only fixed bottom-5 right-5 z-50 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-onaccent shadow-lg hover:bg-accent-deep transition" href="Madasu_Sai_Kiran_Designed_Resume.pdf" target="_blank" rel="noopener">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
     Download PDF
   </a>
@@ -116,23 +145,23 @@
         
         <!-- Controls & Actions -->
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="window.print()" class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow hover:bg-accent-deep transition">
+          <button onclick="window.print()" class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-xs sm:text-sm font-semibold text-onaccent shadow hover:bg-accent-deep transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zM9 9h6V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4z"></path></svg>
             Print / Save PDF
           </button>
-          <button onclick="downloadActiveTxt()" id="downloadTxtBtn" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition" title="Download Plain Text">
+          <button onclick="downloadActiveTxt()" id="downloadTxtBtn" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-cream text-ink px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition" title="Download Plain Text">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
             <span id="downloadBtnText">ATS Resume .txt</span>
           </button>
-          <button onclick="copyEmail()" id="emailBtn" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition">
+          <button onclick="copyEmail()" id="emailBtn" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-cream text-ink px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
             <span id="emailText">Copy email</span>
           </button>
-          <button onclick="copyResumeLink()" id="linkBtn" title="Copy a link that opens exactly this version" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition">
+          <button onclick="copyResumeLink()" id="linkBtn" title="Copy a link that opens exactly this version" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-cream text-ink px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
             <span id="linkText">Copy link</span>
           </button>
-          <a href="https://saikiran1madasu.github.io/portfolio/" target="_blank" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition">
+          <a href="https://saikiran1madasu.github.io/portfolio/" target="_blank" class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-cream text-ink px-3 py-2 text-xs sm:text-sm font-medium hover:border-accent transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
             Portfolio
           </a>
@@ -142,15 +171,15 @@
       <!-- Version Cards Toggle (3 Options) -->
       <div class="mt-4 grid gap-3 sm:grid-cols-3">
         <!-- Tab 1: Designed Resume -->
-        <div id="cardDesigned" onclick="switchView('designed')" class="cursor-pointer rounded-md border p-3.5 transition border-ink bg-ink text-cream shadow-sm">
+        <div id="cardDesigned" onclick="switchView('designed')" class="cursor-pointer rounded-md border p-3.5 transition border-accent bg-paper text-ink shadow-sm">
           <div class="flex items-center justify-between">
             <p class="text-sm font-bold flex items-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
               Designed Resume
             </p>
-            <span id="badgeDesigned" class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent text-white">Active</span>
+            <span id="badgeDesigned" class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent text-onaccent">Active</span>
           </div>
-          <p id="descDesigned" class="mt-1 text-xs text-paper-deep">2-Page warm cream aesthetic for recruiters and interviews.</p>
+          <p id="descDesigned" class="mt-1 text-xs text-ink-soft">2-Page dark neon design for recruiters and interviews.</p>
         </div>
 
         <!-- Tab 2: ATS Resume -->
@@ -160,7 +189,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
               ATS Resume
             </p>
-            <span id="badgeAts" class="hidden text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent text-white">Active</span>
+            <span id="badgeAts" class="hidden text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent text-onaccent">Active</span>
           </div>
           <p id="descAts" class="mt-1 text-xs text-muted">2-Page clean single-column Arial layout for job portals.</p>
         </div>
@@ -172,7 +201,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
               Cover Letter
             </p>
-            <span id="badgeCoverLetter" class="hidden text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent text-white">Active</span>
+            <span id="badgeCoverLetter" class="hidden text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent text-onaccent">Active</span>
           </div>
           <p id="descCoverLetter" class="mt-1 text-xs text-muted">1-Page matching cover letter showcasing UX impact & design systems.</p>
         </div>
@@ -187,7 +216,7 @@
     <div id="viewDesigned" class="space-y-8 sm:space-y-10 print:space-y-0 w-full max-w-[210mm]">
       
       <!-- PAGE 1 -->
-      <article class="resume-page mx-auto flex flex-col justify-between bg-cream px-6 py-6 text-ink shadow-[0_24px_60px_-24px_rgba(26,35,50,0.35)] sm:px-9 sm:py-7">
+      <article class="resume-page mx-auto flex flex-col justify-between bg-cream px-6 py-6 text-ink shadow-[0_0_0_1px_rgba(200,255,61,0.12),0_24px_60px_-24px_rgba(0,0,0,0.8)] sm:px-9 sm:py-7">
         <div>
           <!-- Header -->
           <header class="border-b border-rule pb-3">
@@ -200,9 +229,9 @@
               <span class="hidden text-rule sm:inline">·</span>
               <div class="font-medium">Khammam, Telangana</div>
               <span class="hidden text-rule sm:inline">·</span>
-              <div><a class="break-all font-medium text-accent hover:underline" href="https://saikiran1madasu.github.io/portfolio/" target="_blank">saikiran1madasu.github.io/portfolio</a></div>
+              <div><a class="break-all font-medium text-blue hover:underline" href="https://saikiran1madasu.github.io/portfolio/" target="_blank">saikiran1madasu.github.io/portfolio</a></div>
               <span class="hidden text-rule sm:inline">·</span>
-              <div><a class="break-all font-medium text-accent hover:underline" href="https://www.linkedin.com/in/madasusaikiran" target="_blank">linkedin.com/in/madasusaikiran</a></div>
+              <div><a class="break-all font-medium text-blue hover:underline" href="https://www.linkedin.com/in/madasusaikiran" target="_blank">linkedin.com/in/madasusaikiran</a></div>
             </div>
           </header>
 
@@ -229,7 +258,7 @@
                     <h3 class="font-display text-[15.5px] sm:text-[16px] font-bold text-ink">UX/UI Designer</h3>
                     <span class="font-sans text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-wider text-muted">2024 — Present</span>
                   </div>
-                  <p class="mt-0.5 text-[12px] sm:text-[12.5px] font-semibold text-accent">Intexm Media <span class="text-muted font-normal">· Full-time</span></p>
+                  <p class="mt-0.5 text-[12px] sm:text-[12.5px] font-semibold text-blue">Intexm Media <span class="text-muted font-normal">· Full-time</span></p>
                   <ul class="mt-1.5 list-disc space-y-1 pl-4 text-[12px] sm:text-[12.5px] leading-snug text-ink-soft">
                     <li>Led end-to-end product design across mobile applications and responsive web platforms in fintech, resulting in a 22% uplift in user onboarding conversion.</li>
                     <li>Conducted qualitative user interviews, usability testing sessions, and journey mapping to identify user friction points and optimize high-value transaction funnels.</li>
@@ -244,7 +273,7 @@
                     <h3 class="font-display text-[15.5px] sm:text-[16px] font-bold text-ink">Independent UX/UI Designer</h3>
                     <span class="font-sans text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-wider text-muted">Ongoing</span>
                   </div>
-                  <p class="mt-0.5 text-[12px] sm:text-[12.5px] font-semibold text-accent">Freelance <span class="text-muted font-normal">· Contract</span></p>
+                  <p class="mt-0.5 text-[12px] sm:text-[12.5px] font-semibold text-blue">Freelance <span class="text-muted font-normal">· Contract</span></p>
                   <ul class="mt-1.5 list-disc space-y-1 pl-4 text-[12px] sm:text-[12.5px] leading-snug text-ink-soft">
                     <li>Delivered full-cycle UI/UX design for 1 mobile application and 2 responsive client websites, driving projects from initial wireframing to interactive prototypes.</li>
                     <li>Facilitated stakeholder discovery workshops, defined user personas, crafted user flows, and conducted competitor benchmarking to inform product strategy.</li>
@@ -290,7 +319,7 @@
       </article>
 
       <!-- PAGE 2 -->
-      <article class="resume-page mx-auto flex flex-col justify-between bg-cream px-6 py-6 text-ink shadow-[0_24px_60px_-24px_rgba(26,35,50,0.35)] sm:px-9 sm:py-7">
+      <article class="resume-page mx-auto flex flex-col justify-between bg-cream px-6 py-6 text-ink shadow-[0_0_0_1px_rgba(200,255,61,0.12),0_24px_60px_-24px_rgba(0,0,0,0.8)] sm:px-9 sm:py-7">
         <div>
           <!-- Page 2 Sections -->
           <div class="space-y-3.5 sm:space-y-4">
@@ -404,7 +433,7 @@
                     <div>
                       <p class="font-semibold text-ink leading-snug text-[12px] sm:text-[12.5px]">
                         Google UX Design Professional Certificate
-                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-accent font-sans">(Coursera)</span>
+                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue font-sans">(Coursera)</span>
                       </p>
                       <p class="mt-1 text-[11px] sm:text-[11.5px] text-ink-soft leading-snug">End-to-end UX research, wireframing, interactive prototyping, and cross-platform Figma design systems.</p>
                     </div>
@@ -413,7 +442,7 @@
                     <div>
                       <p class="font-semibold text-ink leading-snug text-[12px] sm:text-[12.5px]">
                         User Experience Design
-                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-accent font-sans">(Accenture)</span>
+                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue font-sans">(Accenture)</span>
                       </p>
                       <p class="mt-1 text-[11px] sm:text-[11.5px] text-ink-soft leading-snug">Design strategy, usability testing, heuristic evaluation, and cross-functional agile collaboration.</p>
                     </div>
@@ -422,7 +451,7 @@
                     <div>
                       <p class="font-semibold text-ink leading-snug text-[12px] sm:text-[12.5px]">
                         Human-Centered Design 201: Prototyping
-                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-accent font-sans">(Acumen Academy)</span>
+                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue font-sans">(Acumen Academy)</span>
                       </p>
                       <p class="mt-1 text-[11px] sm:text-[11.5px] text-ink-soft leading-snug">Rapid concept testing, low-to-high fidelity iterations, and interactive user validation.</p>
                     </div>
@@ -431,7 +460,7 @@
                     <div>
                       <p class="font-semibold text-ink leading-snug text-[12px] sm:text-[12.5px]">
                         Introduction to Human-Centered Design
-                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-accent font-sans">(Acumen Academy)</span>
+                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue font-sans">(Acumen Academy)</span>
                       </p>
                       <p class="mt-1 text-[11px] sm:text-[11.5px] text-ink-soft leading-snug">User empathy mapping, field interview methods, and problem framing for impactful solutions.</p>
                     </div>
@@ -440,7 +469,7 @@
                     <div>
                       <p class="font-semibold text-ink leading-snug text-[12px] sm:text-[12.5px]">
                         Visual Communication & Design Theory
-                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-accent font-sans">(NPTEL (Swayam))</span>
+                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue font-sans">(NPTEL (Swayam))</span>
                       </p>
                       <p class="mt-1 text-[11px] sm:text-[11.5px] text-ink-soft leading-snug">Visual hierarchy, grid layouts, typography principles, and color psychology.</p>
                     </div>
@@ -449,7 +478,7 @@
                     <div>
                       <p class="font-semibold text-ink leading-snug text-[12px] sm:text-[12.5px]">
                         Augmenting Design Thinking with HCI
-                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-accent font-sans">(NPTEL (Swayam))</span>
+                        <span class="ml-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue font-sans">(NPTEL (Swayam))</span>
                       </p>
                       <p class="mt-1 text-[11px] sm:text-[11.5px] text-ink-soft leading-snug">Cognitive load optimization, interface ergonomics, and human-computer interaction frameworks.</p>
                     </div>
@@ -463,7 +492,7 @@
                         <p class="text-[12.5px] sm:text-[13px] font-bold text-ink">Aditya University</p>
                         <span class="text-[11px] font-semibold text-muted">2020 — 2023</span>
                       </div>
-                      <p class="mt-0.5 text-[11.5px] sm:text-[12px] text-accent font-semibold">B.Tech, Mining Engineering</p>
+                      <p class="mt-0.5 text-[11.5px] sm:text-[12px] text-blue font-semibold">B.Tech, Mining Engineering</p>
                     </div>
                   </div>
                   <div class="flex flex-col justify-between rounded border border-rule/80 bg-paper/40 p-2.5 sm:p-3">
@@ -472,7 +501,7 @@
                         <p class="text-[12.5px] sm:text-[13px] font-bold text-ink">Anurag Engineering College</p>
                         <span class="text-[11px] font-semibold text-muted">2017 — 2020</span>
                       </div>
-                      <p class="mt-0.5 text-[11.5px] sm:text-[12px] text-accent font-semibold">Diploma, Mining Engineering</p>
+                      <p class="mt-0.5 text-[11.5px] sm:text-[12px] text-blue font-semibold">Diploma, Mining Engineering</p>
                     </div>
                   </div>
                 </div>
@@ -696,7 +725,7 @@
               id="btnConcise"
               type="button"
               onclick="switchCoverLetterVariant('concise')"
-              class="rounded px-2.5 py-1 font-semibold transition text-xs bg-ink text-cream shadow-xs"
+              class="rounded px-2.5 py-1 font-semibold transition text-xs bg-accent text-onaccent shadow-xs"
             >
               Concise · 300w
             </button>
@@ -715,7 +744,7 @@
           <button
             type="button"
             onclick="downloadCoverLetterTxt()"
-            class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-2.5 py-1 text-xs font-semibold text-ink hover:border-accent hover:text-accent transition shadow-xs"
+            class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-cream px-2.5 py-1 text-xs font-semibold text-ink hover:border-accent hover:text-accent transition shadow-xs"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
             Download .txt
@@ -724,7 +753,7 @@
             type="button"
             onclick="copyCoverLetterText()"
             id="btnCopyCover"
-            class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-white px-2.5 py-1 text-xs font-semibold text-ink hover:border-accent hover:text-accent transition shadow-xs"
+            class="inline-flex items-center gap-1.5 rounded-md border border-rule bg-cream px-2.5 py-1 text-xs font-semibold text-ink hover:border-accent hover:text-accent transition shadow-xs"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
             <span id="copyCoverText">Copy Letter</span>
@@ -732,7 +761,7 @@
         </div>
       </div>
 
-      <article class="resume-page mx-auto flex flex-col justify-between bg-cream px-6 py-6 text-ink shadow-[0_24px_60px_-24px_rgba(26,35,50,0.35)] sm:px-10 sm:py-9">
+      <article class="resume-page mx-auto flex flex-col justify-between bg-cream px-6 py-6 text-ink shadow-[0_0_0_1px_rgba(200,255,61,0.12),0_24px_60px_-24px_rgba(0,0,0,0.8)] sm:px-10 sm:py-9">
         <div>
           <!-- Header matching Designed Resume -->
           <header class="border-b border-rule pb-3.5">
@@ -745,9 +774,9 @@
               <span class="hidden text-rule sm:inline">·</span>
               <div class="font-medium">Khammam, Telangana</div>
               <span class="hidden text-rule sm:inline">·</span>
-              <div><a class="break-all font-medium text-accent hover:underline" href="https://saikiran1madasu.github.io/portfolio/" target="_blank">saikiran1madasu.github.io/portfolio</a></div>
+              <div><a class="break-all font-medium text-blue hover:underline" href="https://saikiran1madasu.github.io/portfolio/" target="_blank">saikiran1madasu.github.io/portfolio</a></div>
               <span class="hidden text-rule sm:inline">·</span>
-              <div><a class="break-all font-medium text-accent hover:underline" href="https://www.linkedin.com/in/madasusaikiran" target="_blank">linkedin.com/in/madasusaikiran</a></div>
+              <div><a class="break-all font-medium text-blue hover:underline" href="https://www.linkedin.com/in/madasusaikiran" target="_blank">linkedin.com/in/madasusaikiran</a></div>
             </div>
           </header>
 
@@ -930,23 +959,23 @@ English (Fluent), Telugu (Native), Hindi (Conversational)`;
       if (type === 'designed') {
         document.title = 'Madasu Sai Kiran — UX/UI Designer Resume';
         vDesigned.classList.remove('hidden');
-        cDesigned.className = 'cursor-pointer rounded-md border p-3.5 transition border-ink bg-ink text-cream shadow-sm';
+        cDesigned.className = 'cursor-pointer rounded-md border p-3.5 transition border-accent bg-paper text-ink shadow-sm';
         bDesigned.classList.remove('hidden');
-        dDesigned.className = 'mt-1 text-xs text-paper-deep';
+        dDesigned.className = 'mt-1 text-xs text-ink-soft';
         if (downloadBtnText) downloadBtnText.innerText = 'ATS Resume .txt';
       } else if (type === 'ats') {
         document.title = 'Madasu Sai Kiran — UX/UI Designer Resume';
         vAts.classList.remove('hidden');
-        cAts.className = 'cursor-pointer rounded-md border p-3.5 transition border-ink bg-ink text-cream shadow-sm';
+        cAts.className = 'cursor-pointer rounded-md border p-3.5 transition border-accent bg-paper text-ink shadow-sm';
         bAts.classList.remove('hidden');
-        dAts.className = 'mt-1 text-xs text-paper-deep';
+        dAts.className = 'mt-1 text-xs text-ink-soft';
         if (downloadBtnText) downloadBtnText.innerText = 'ATS Resume .txt';
       } else if (type === 'cover-letter') {
         document.title = 'Madasu Sai Kiran — UX/UI Designer Cover Letter';
         vCoverLetter.classList.remove('hidden');
-        cCoverLetter.className = 'cursor-pointer rounded-md border p-3.5 transition border-ink bg-ink text-cream shadow-sm';
+        cCoverLetter.className = 'cursor-pointer rounded-md border p-3.5 transition border-accent bg-paper text-ink shadow-sm';
         bCoverLetter.classList.remove('hidden');
-        dCoverLetter.className = 'mt-1 text-xs text-paper-deep';
+        dCoverLetter.className = 'mt-1 text-xs text-ink-soft';
         if (downloadBtnText) downloadBtnText.innerText = 'Cover Letter .txt';
       }
     }
@@ -968,7 +997,7 @@ English (Fluent), Telugu (Native), Hindi (Conversational)`;
 
       // Reset button styles
       const inactiveClass = 'rounded px-2.5 py-1 font-semibold transition text-xs text-ink-soft hover:text-ink hover:bg-cream';
-      const activeClass = 'rounded px-2.5 py-1 font-semibold transition text-xs bg-ink text-cream shadow-xs';
+      const activeClass = 'rounded px-2.5 py-1 font-semibold transition text-xs bg-accent text-onaccent shadow-xs';
       
       bShort.className = inactiveClass;
       bConcise.className = inactiveClass;
